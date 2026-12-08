@@ -1,5 +1,5 @@
 {
-  "name": "frontend-project-46",
+  "name": "@hexlet/code",
   "version": "1.0.0",
   "description": "[![hexlet-check](https://github.com/expl0r-analyze/frontend-project-46/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/expl0r-analyze/frontend-project-46/actions)",
   "homepage": "https://github.com/expl0r-analyze/frontend-project-46#readme",
@@ -13,15 +13,16 @@
   "license": "ISC",
   "author": "ET",
   "type": "module",
+  "main": "index.js",
   "bin": {
     "gendiff": "bin/gendiff.js"
   },
-  "main": "index.js",
   "scripts": {
-    "test": "vitest run"
+    "test": "node --test"
   },
   "dependencies": {
     "@stylistic/eslint-plugin": "^6.0.1",
+    "commander": "^15.1.0",
     "gendiff": "^1.0.0"
   },
   "devDependencies": {

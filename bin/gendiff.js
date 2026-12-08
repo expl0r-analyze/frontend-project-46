@@ -3,14 +3,14 @@
 import { parseArgs } from 'node:util'
 
 const options = {
-    help: {
-        type: 'boolean',
-        short: 'h',
-    },
-    version: {
-        type: 'boolean',
-        short: 'V',
-    },
+  help: {
+    type: 'boolean',
+    short: 'h',
+  },
+  version: {
+    type: 'boolean',
+    short: 'V',
+  },
 }
 
 const { values } = parseArgs({ options, strict: false })
@@ -24,9 +24,9 @@ Options:
   -h, --help           display help for command`
 
 if (values.help) {
-    console.log(helpInfo)
+  console.log(helpInfo)
 }
 
 if (values.version) {
-    console.log('1.0.0')
+  console.log('1.0.0')
 }

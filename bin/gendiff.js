@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import { parseArgs } from 'node:util'
+import genDiff from '../index.js'
 
 const options = {
   help: {
@@ -11,22 +12,36 @@ const options = {
     type: 'boolean',
     short: 'V',
   },
+  format: {
+    type: 'string',
+    short: 'f',
+    default: 'stylish',
+  },
 }
 
-const { values } = parseArgs({ options, strict: false })
+const { values, positionals } = parseArgs({ options, allowPositionals: true })
 
-const helpInfo = `Usage: gendiff [options]
+const helpInfo = `Usage: gendiff [options] <filepath1> <filepath2>
 
 Compares two configuration files and shows a difference.
 
 Options:
   -V, --version        output the version number
+  -f, --format <type>  output format
   -h, --help           display help for command`
 
 if (values.help) {
   console.log(helpInfo)
+  process.exit(0)
 }
 
 if (values.version) {
   console.log('1.0.0')
+  process.exit(0)
+}
+
+const [filepath1, filepath2] = positionals
+
+if (filepath1 && filepath2) {
+  console.log(genDiff(filepath1, filepath2, values.format))
 }

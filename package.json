@@ -18,7 +18,9 @@
     "gendiff": "bin/gendiff.js"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "vitest run",
+    "test-coverage": "vitest run --coverage",
+    "lint": "npx eslint ."
   },
   "dependencies": {
     "@stylistic/eslint-plugin": "^6.0.1",

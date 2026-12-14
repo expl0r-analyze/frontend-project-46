@@ -29,6 +29,10 @@ cd frontend-project-46
 
 [![example2](https://asciinema.org/a/u1e9rfrWCpTs7FIi.svg)](https://asciinema.org/a/u1e9rfrWCpTs7FIi)
 
+[![example3](https://asciinema.org/a/DinSkOE7rOkccJ0f.svg)](https://asciinema.org/a/DinSkOE7rOkccJ0f)
+
+[![example4](https://asciinema.org/a/vjCKYF0VzT7DYgTq.svg)](https://asciinema.org/a/vjCKYF0VzT7DYgTq)
+
 ---
 
 <details>

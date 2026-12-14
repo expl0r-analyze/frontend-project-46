@@ -7,6 +7,7 @@ const getFixturePath = filename => path.join(import.meta.dirname, '..', '__fixtu
 const readFile = filename => fs.readFileSync(getFixturePath(filename), 'utf-8').replaceAll('\r\n', '\n')
 
 const expected = readFile('expected.txt').trim()
+const expectedPlain = readFile('expected_plain.txt').trim()
 
 test.each(['json', 'yml'])('gendiff flat %s stylish', (ext) => {
   const filepath1 = getFixturePath(`file1.${ext}`)
@@ -14,4 +15,5 @@ test.each(['json', 'yml'])('gendiff flat %s stylish', (ext) => {
 
   expect(genDiff(filepath1, filepath2)).toEqual(expected)
   expect(genDiff(filepath1, filepath2, 'stylish')).toEqual(expected)
+  expect(genDiff(filepath1, filepath2, 'plain')).toEqual(expectedPlain)
 })

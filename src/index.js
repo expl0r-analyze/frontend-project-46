@@ -4,19 +4,12 @@ import _ from 'lodash'
 import parse from './parsers.js'
 
 const getFullPath = filepath => path.resolve(process.cwd(), filepath)
-const getDataFormat = filepath => path.extname(filepath).slice(1)
-
-const getFileData = (filepath) => {
-  const fullPath = getFullPath(filepath)
-  const content = fs.readFileSync(fullPath, 'utf-8')
-  const format = getDataFormat(filepath)
-
-  return parse(content, format)
-}
+const getData = filepath => fs.readFileSync(getFullPath(filepath), 'utf-8')
+const getFormat = filepath => path.extname(filepath).slice(1)
 
 export default function genDiff(filepath1, filepath2) {
-  const data1 = getFileData(filepath1)
-  const data2 = getFileData(filepath2)
+  const data1 = parse(getData(filepath1), getFormat(filepath1))
+  const data2 = parse(getData(filepath2), getFormat(filepath2))
 
   const keys = _.sortBy(_.union(Object.keys(data1), Object.keys(data2)))
 
